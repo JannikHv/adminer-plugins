@@ -12,7 +12,7 @@ final class AdminerLoginServers extends Adminer\Plugin
             $key = $this->getAuthServerKey();
             $this->selectServerByKey($key);
         } catch (\Throwable $error) {
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Adminer\verify_token()) {
                 $this->exitWithError($error);
             }
         }
