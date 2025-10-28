@@ -11,7 +11,11 @@ final class AdminerLoginServers extends Adminer\Plugin
 
             $key = $this->getAuthServerKey();
             $this->selectServerByKey($key);
-        } catch (\Throwable $_) {}
+        } catch (\Throwable $error) {
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $this->exitWithError($error);
+            }
+        }
     }
 
     private function verifyAppSecret(string $appSecret): void
@@ -106,6 +110,13 @@ HTML;
         }
 
         return $options;
+    }
+
+    private function exitWithError(\Throwable $error): void
+    {
+        echo sprintf('<div>Fehler: %s</div>', $error->getMessage());
+        echo '<a href="/">Zurück</a>';
+        die();
     }
 }
 
